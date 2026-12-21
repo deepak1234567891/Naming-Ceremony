@@ -11,7 +11,7 @@ import Footer from './components/Footer';
 import EditPanel from './components/EditPanel';
 import PhotoGallery from './components/PhotoGallery';
 
-const STORAGE_KEY = 'namakarana-data-v7';
+const STORAGE_KEY = 'namakarana-data-v8';
 const PHOTO_KEY = 'namakarana-photo';
 const GALLERY_KEY = 'namakarana-gallery';
 
@@ -30,7 +30,7 @@ const DEFAULT_DETAILS = {
   sastra: 'ನಾಮಕರಣ',
   namah: 'ಶ್ರೀ Nisimeshwara ನಮಃ',
   inviteText:
-    "Our beloved baby's Namakarana Mahotsava — cordially invite you and your family to attend and bless the baby.",
+    'Our little bundle of joy is ready to receive a beautiful name. Join us as we celebrate this precious milestone and shower our baby with your love and blessings.',
   inviters: 'ಅಂಕಿತ ಮತ್ತು ದೀಪಕ್ ಕುಟುಂಬದವರು.',
   grandparents: '',
   extraFamily: '',

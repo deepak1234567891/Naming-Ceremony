@@ -36,7 +36,7 @@ export default function EditPanel({ open, onClose, d, setD, t }) {
         <input type="datetime-local" value={d.targetLocal || ''} onChange={set('targetLocal')} />
         <div className="panel-actions">
           <button className="btn primary" onClick={onClose}>{t.saveClose}</button>
-          <button className="btn" onClick={() => { localStorage.removeItem('namakarana-data-v7'); location.reload(); }}>{t.reset}</button>
+          <button className="btn" onClick={() => { localStorage.removeItem('namakarana-data-v8'); location.reload(); }}>{t.reset}</button>
         </div>
       </aside>
     </>
