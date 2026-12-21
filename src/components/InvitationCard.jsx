@@ -62,25 +62,7 @@ export default function InvitationCard({ d, photo, onPhotoChange, cardRef, t }) 
             <p className="invite-line">{d.inviteText}</p>
             <div className="names">
               <div>{d.inviters}</div>
-              <div className="grandparents">{d.grandparents}</div>
-            </div>
-            <div className="card-details">
-              <div className="detail-box">
-                <div className="label">{t.date}</div>
-                <div className="value">{d.date}<small>{d.day}</small></div>
-              </div>
-              <div className="detail-box">
-                <div className="label">{t.time}</div>
-                <div className="value">{d.time}</div>
-              </div>
-              <div className="detail-box">
-                <div className="label">{t.lunch}</div>
-                <div className="value">{d.lunch}</div>
-              </div>
-              <div className="detail-box">
-                <div className="label">{t.venue}</div>
-                <div className="value">{d.venueShort}<small>{d.venueShort2}</small></div>
-              </div>
+              {d.grandparents ? <div className="grandparents">{d.grandparents}</div> : null}
             </div>
           </div>
 

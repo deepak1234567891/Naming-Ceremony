@@ -11,7 +11,7 @@ import Footer from './components/Footer';
 import EditPanel from './components/EditPanel';
 import PhotoGallery from './components/PhotoGallery';
 
-const STORAGE_KEY = 'namakarana-data-v6';
+const STORAGE_KEY = 'namakarana-data-v7';
 const PHOTO_KEY = 'namakarana-photo';
 const GALLERY_KEY = 'namakarana-gallery';
 
@@ -31,9 +31,8 @@ const DEFAULT_DETAILS = {
   namah: 'ಶ್ರೀ Nisimeshwara ನಮಃ',
   inviteText:
     "Our beloved baby's Namakarana Mahotsava — cordially invite you and your family to attend and bless the baby.",
-  inviters: 'ಅಂಕಿತ K ಮತ್ತು ದೀಪಕ್ V ಕುಟುಂಬದವರು.',
-  grandparents:
-    'ಶ್ರೀಮತಿ Parvatamma M ಮತ್ತು ಶ್ರೀ Vishwanath H N · Chitradurga',
+  inviters: 'ಅಂಕಿತ ಮತ್ತು ದೀಪಕ್ ಕುಟುಂಬದವರು.',
+  grandparents: '',
   extraFamily: '',
   date: '25-12-2026, ಶುಕ್ರವಾರ',
   day: '',
