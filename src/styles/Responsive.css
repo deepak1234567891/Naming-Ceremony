@@ -4,6 +4,14 @@
     grid-template-columns: 1fr;
     gap: 26px;
   }
+  /* let text children become grid items so cradle can sit mid-card */
+  .card-text { display: contents; }
+  .card-text .prasana { order: 1; }
+  .card-text .sastra { order: 2; }
+  .cradle-wrap { order: 3; }
+  .card-text .invite-line { order: 4; }
+  .card-text .names { order: 5; }
+  .card-text .card-details { order: 6; }
   .card-details { grid-template-columns: 1fr 1fr; }
   .cradle { width: min(260px, 78vw); }
   .corner-floral { width: 90px; height: 90px; opacity: .75; }
