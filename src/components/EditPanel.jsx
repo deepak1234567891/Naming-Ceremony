@@ -8,6 +8,7 @@ export default function EditPanel({ open, onClose, d, setD, t }) {
     ['prasana', t.fPrasana],
     ['sastra', t.fSastra],
     ['inviteText', t.fInvite],
+    ['detailsText', t.fDetailsText],
     ['inviters', t.fInviters],
     ['grandparents', t.fGrandparents],
     ['extraFamily', t.fExtraFamily],
@@ -36,7 +37,7 @@ export default function EditPanel({ open, onClose, d, setD, t }) {
         <input type="datetime-local" value={d.targetLocal || ''} onChange={set('targetLocal')} />
         <div className="panel-actions">
           <button className="btn primary" onClick={onClose}>{t.saveClose}</button>
-          <button className="btn" onClick={() => { localStorage.removeItem('namakarana-data-v8'); location.reload(); }}>{t.reset}</button>
+          <button className="btn" onClick={() => { localStorage.removeItem('namakarana-data-v9'); location.reload(); }}>{t.reset}</button>
         </div>
       </aside>
     </>

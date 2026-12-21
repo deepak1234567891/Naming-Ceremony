@@ -6,7 +6,7 @@ export default function EventDetails({ d, t, targetISO }) {
     <section className="section" id="details">
       <h2 className="section-title fade-in">{t.eventTitle}</h2>
       <p className="fade-in" style={{ maxWidth: 640, margin: '0 auto 34px', lineHeight: 1.8, color: '#5a422a' }}>
-        {d.inviteText}
+        {d.detailsText || d.inviteText}
       </p>
       <div className="fade-in">
         <Countdown targetISO={targetISO} t={t} />
