@@ -270,7 +270,7 @@
 .cradle-photo {
   position: relative;
   width: 100%;
-  aspect-ratio: 4/5;
+  aspect-ratio: 5/7;
   border-radius: 14px;
   overflow: hidden;
   background: radial-gradient(circle at 50% 30%, #ffe9c4, #f3d9a4 70%, #e3c391);
@@ -319,7 +319,7 @@
 .gallery-item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .gallery-frame {
   width: 100%;
-  aspect-ratio: 1;
+  aspect-ratio: 5/7;
   border-radius: 14px;
   padding: 8px;
   background: linear-gradient(160deg, var(--gold-light), var(--gold) 55%, var(--gold-dark));

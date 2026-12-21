@@ -57,7 +57,7 @@
   .toran .leaf { width: 11px; height: 27px; }
 
   .cradle { width: min(240px, 74vw); padding: 10px; }
-  .cradle-photo { aspect-ratio: 4/5; }
+  .cradle-photo { aspect-ratio: 5/7; }
   .corner-floral { width: 74px; height: 74px; opacity: .6; }
   .corner-floral.tl { top: 30px; left: 8px; }
   .corner-floral.tr { top: 30px; right: 8px; }
