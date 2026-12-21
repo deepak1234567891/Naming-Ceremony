@@ -12,15 +12,61 @@
   .invitation-card { padding: 30px 14px 36px; }
 }
 
+/* ===== Android / small phones: neat bordered card ===== */
 @media (max-width: 620px) {
   .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+  .invite-wrap { padding: 12px 6px; }
+  .invitation-card {
+    padding: 26px 12px 30px;
+    border-radius: 14px;
+    margin: 0 auto;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  /* keep the double gold frame visible and aligned */
+  .invitation-card::before { inset: 8px; border-radius: 10px; }
+  .invitation-card::after { inset: 14px; border-radius: 7px; }
+
+  .card-body { gap: 20px; margin-top: 8px; }
+  .card-text { min-width: 0; }
+  .card-text .prasana,
+  .card-text .sastra,
+  .card-text .invite-line,
+  .card-text .names,
+  .detail-box .value {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .card-details { grid-template-columns: 1fr; gap: 10px; margin-top: 18px; }
+  .detail-box { padding: 10px 8px; }
+
+  .marigold-row { gap: 4px; margin: 40px 0 2px; }
+  .marigold { width: 20px; height: 20px; }
+  .bells { top: 26px; right: 10px; }
+  .bell { width: 17px; height: 24px; }
+  .toran { height: 36px; }
+  .toran .leaf { width: 11px; height: 27px; }
+
+  .cradle { width: min(240px, 74vw); padding: 10px; }
+  .cradle-photo { aspect-ratio: 4/5; }
+  .corner-floral { width: 74px; height: 74px; opacity: .6; }
+  .corner-floral.tl { top: 30px; left: 8px; }
+  .corner-floral.tr { top: 30px; right: 8px; }
+  .corner-floral.bl { bottom: 20px; left: 8px; }
+  .corner-floral.br { bottom: 20px; right: 8px; }
+}
+
+@media (max-width: 380px) {
+  .invitation-card { padding: 22px 9px 26px; }
+  .card-text .invite-line { font-size: 0.9rem; }
+  .cradle { width: min(210px, 72vw); }
 }
 
 @media (max-width: 480px) {
   .navbar { padding: 8px 10px; }
   .nav-brand { font-size: 1rem; }
   .btn { padding: 6px 9px; font-size: 0.72rem; }
-  .card-details { grid-template-columns: 1fr; }
   .welcome { padding-top: 110px; }
   .edit-panel { width: 100vw; max-width: 100vw; }
 }
