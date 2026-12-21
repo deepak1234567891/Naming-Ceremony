@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function Navbar({ lang, setLang, onEdit, onDownloadPng, onDownloadPdf, onPrint, onShare, musicOn, toggleMusic, t }) {
+export default function Navbar({ lang, setLang, onDownloadPng, onDownloadPdf, onPrint, onShare, musicOn, toggleMusic, t }) {
   return (
     <nav className="navbar no-print">
       <a className="nav-brand" href="#top">
@@ -11,7 +11,6 @@ export default function Navbar({ lang, setLang, onEdit, onDownloadPng, onDownloa
         <button className="btn" onClick={() => setLang(lang === 'kn' ? 'en' : 'kn')}>
           {lang === 'kn' ? 'EN' : 'ಕನ್ನಡ'}
         </button>
-        <button className="btn" onClick={onEdit}>{t.edit}</button>
         <button className="btn" onClick={onDownloadPng}>{t.png}</button>
         <button className="btn" onClick={onDownloadPdf}>{t.pdf}</button>
         <button className="btn" onClick={onPrint}>{t.print}</button>

@@ -8,7 +8,6 @@ import EventDetails from './components/EventDetails';
 import Venue from './components/Venue';
 import FamilyDetails from './components/FamilyDetails';
 import Footer from './components/Footer';
-import EditPanel from './components/EditPanel';
 import PhotoGallery from './components/PhotoGallery';
 
 const STORAGE_KEY = 'namakarana-data-v9';
@@ -211,7 +210,6 @@ export default function App() {
     const g = loadJSON(GALLERY_KEY, []);
     return Array.isArray(g) && g.length ? g : DEFAULT_GALLERY;
   });
-  const [editOpen, setEditOpen] = useState(false);
   const [opened, setOpened] = useState(false);
   const [musicOn, setMusicOn] = useState(false);
   const cardRef = useRef(null);
@@ -330,7 +328,6 @@ export default function App() {
       <Navbar
         lang={lang}
         setLang={setLang}
-        onEdit={() => setEditOpen(true)}
         onDownloadPng={downloadPNG}
         onDownloadPdf={downloadPDF}
         onPrint={() => window.print()}
@@ -351,7 +348,6 @@ export default function App() {
           <Footer t={t} />
         </main>
       )}
-      <EditPanel open={editOpen} onClose={() => setEditOpen(false)} d={d} setD={setD} t={t} />
     </div>
   );
 }
