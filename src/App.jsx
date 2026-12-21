@@ -15,6 +15,16 @@ const STORAGE_KEY = 'namakarana-data-v4';
 const PHOTO_KEY = 'namakarana-photo';
 const GALLERY_KEY = 'namakarana-gallery';
 
+const DEFAULT_GALLERY = [
+  'photos/photo1.jpg',
+  'photos/photo2.jpg',
+  'photos/photo3.jpg',
+  'photos/photo4.jpg',
+  'photos/photo5.jpg',
+  'photos/photo6.jpg',
+];
+const DEFAULT_BABY_PHOTO = 'photos/photo1.jpg';
+
 const DEFAULT_DETAILS = {
   prasana: 'ಶ್ರೀ Nisimeshwara Prasana',
   sastra: 'ನಾಮಕರಣ',
@@ -193,8 +203,11 @@ function loadJSON(key, fallback) {
 export default function App() {
   const [lang, setLang] = useState('kn');
   const [d, setD] = useState(() => ({ ...DEFAULT_DETAILS, ...loadJSON(STORAGE_KEY, {}) }));
-  const [photo, setPhoto] = useState(() => localStorage.getItem(PHOTO_KEY) || '');
-  const [gallery, setGallery] = useState(() => loadJSON(GALLERY_KEY, []));
+  const [photo, setPhoto] = useState(() => localStorage.getItem(PHOTO_KEY) || DEFAULT_BABY_PHOTO);
+  const [gallery, setGallery] = useState(() => {
+    const g = loadJSON(GALLERY_KEY, []);
+    return Array.isArray(g) && g.length ? g : DEFAULT_GALLERY;
+  });
   const [editOpen, setEditOpen] = useState(false);
   const [opened, setOpened] = useState(false);
   const [musicOn, setMusicOn] = useState(false);
