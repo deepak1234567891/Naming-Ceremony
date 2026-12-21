@@ -10,10 +10,6 @@ import FamilyDetails from './components/FamilyDetails';
 import Footer from './components/Footer';
 import PhotoGallery from './components/PhotoGallery';
 
-const STORAGE_KEY = 'namakarana-data-v9';
-const PHOTO_KEY = 'namakarana-photo';
-const GALLERY_KEY = 'namakarana-gallery';
-
 const DEFAULT_GALLERY = [
   'photos/photo1.jpg',
   'photos/photo2.jpg',
@@ -193,39 +189,17 @@ function NamahBand({ text }) {
   );
 }
 
-function loadJSON(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
 export default function App() {
   const [lang, setLang] = useState('kn');
-  const [d, setD] = useState(() => ({ ...DEFAULT_DETAILS, ...loadJSON(STORAGE_KEY, {}) }));
-  const [photo, setPhoto] = useState(() => localStorage.getItem(PHOTO_KEY) || DEFAULT_BABY_PHOTO);
-  const [gallery, setGallery] = useState(() => {
-    const g = loadJSON(GALLERY_KEY, []);
-    return Array.isArray(g) && g.length ? g : DEFAULT_GALLERY;
-  });
+  const [d] = useState(DEFAULT_DETAILS);
+  const [photo] = useState(DEFAULT_BABY_PHOTO);
+  const [gallery] = useState(DEFAULT_GALLERY);
   const [opened, setOpened] = useState(false);
   const [musicOn, setMusicOn] = useState(false);
   const cardRef = useRef(null);
   const audioRef = useRef(null);
 
   const t = I18N[lang];
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
-  }, [d]);
-  useEffect(() => {
-    localStorage.setItem(PHOTO_KEY, photo);
-  }, [photo]);
-  useEffect(() => {
-    localStorage.setItem(GALLERY_KEY, JSON.stringify(gallery));
-  }, [gallery]);
 
   // fade-in observer
   useEffect(() => {
@@ -340,11 +314,11 @@ export default function App() {
       {opened && (
         <main>
           <NamahBand text={d.namah} />
-          <InvitationCard d={d} photo={photo} onPhotoChange={setPhoto} cardRef={cardRef} t={t} />
+          <InvitationCard d={d} photo={photo} cardRef={cardRef} t={t} />
           <EventDetails d={d} t={t} targetISO={targetISO} />
           <Venue d={d} t={t} />
           <FamilyDetails d={d} t={t} />
-          <PhotoGallery photos={gallery} onChange={setGallery} t={t} />
+          <PhotoGallery photos={gallery} t={t} />
           <Footer t={t} />
         </main>
       )}
