@@ -1,0 +1,90 @@
+/* ===== Animations ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .9s ease, transform .9s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.fade-in-delay-1 { transition-delay: .15s; }
+.fade-in-delay-2 { transition-delay: .3s; }
+.fade-in-delay-3 { transition-delay: .45s; }
+
+/* floating petals */
+.petals-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+.petal {
+  position: absolute;
+  top: -30px;
+  font-size: 18px;
+  opacity: 0;
+  animation: petalFall linear infinite;
+  will-change: transform;
+}
+@keyframes petalFall {
+  0% { transform: translateY(-5vh) rotate(0deg) translateX(0); opacity: 0; }
+  8% { opacity: .85; }
+  92% { opacity: .7; }
+  100% { transform: translateY(110vh) rotate(320deg) translateX(6vw); opacity: 0; }
+}
+
+/* card entrance */
+.card-entrance {
+  animation: cardRise 1.1s cubic-bezier(.2,.8,.25,1) both;
+}
+@keyframes cardRise {
+  from { opacity: 0; transform: translateY(60px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* countdown flip-ish */
+.count-box {
+  background: linear-gradient(180deg, #fffaf0, #f3e3c4);
+  border: 2px solid var(--gold);
+  border-radius: 14px;
+  min-width: 92px;
+  padding: 16px 10px;
+  box-shadow: 0 8px 20px rgba(120,70,20,.18), inset 0 0 18px rgba(201,151,59,.15);
+  transition: transform .3s ease;
+}
+.count-box:hover { transform: translateY(-5px) rotate(-1deg); }
+.count-box .num {
+  font-size: clamp(1.6rem, 6vw, 2.6rem);
+  font-weight: 800;
+  color: var(--maroon-dark);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.count-box .lbl {
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* venue map */
+.map-frame {
+  border: 3px solid var(--gold);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgba(80,40,10,.25);
+  max-width: 720px;
+  margin: 0 auto;
+}
+.map-frame iframe { width: 100%; height: 320px; border: 0; display: block; }
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .petal, .toran .leaf, .bell, .marigold, .open-btn { animation: none !important; }
+  html { scroll-behavior: auto; }
+  .fade-in { transition: none; opacity: 1; transform: none; }
+}
